@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credential Typer</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Credential Typer</h1>
+        </header>
+
+        <div id="listView">
+            <div id="emptyState" class="empty-state hidden">
+                <p>No credentials saved yet</p>
+                <p class="hint">Click "Add New Credentials" to get started</p>
+            </div>
+
+            <div id="credentialsList"></div>
+
+            <button id="addNewBtn" class="btn btn-primary btn-full">
+                <span class="icon">+</span> Add New Credentials
+            </button>
+        </div>
+
+        <div id="formView" class="hidden">
+            <h2 id="formTitle">Add Credentials</h2>
+
+            <form id="credentialForm">
+                <div class="form-group">
+                    <label for="nameInput">Name / Label</label>
+                    <input type="text" id="nameInput" placeholder="e.g., Job Applications" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="usernameInput">Username / Email</label>
+                    <input type="text" id="usernameInput" placeholder="your.email@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="passwordInput">Password</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="passwordInput" placeholder="••••••••" required>
+                        <button type="button" id="togglePassword" class="btn-icon btn-toggle-password" title="Show/Hide password">
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <input type="hidden" id="editId">
+
+                <div class="form-actions">
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="statusMessage" class="status-message hidden"></div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>
